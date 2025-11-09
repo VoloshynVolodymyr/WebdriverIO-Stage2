@@ -1,11 +1,11 @@
-const BasePage = require("./base.page");
+const BasePage = require('./base.page');
 
 class LoginPage extends BasePage {
   get usernameInput() {
-    return $("#user-name");
+    return $('#user-name');
   }
   get passwordInput() {
-    return $("#password");
+    return $('#password');
   }
   get loginButton() {
     return $('input[data-test="login-button"]');
@@ -15,7 +15,7 @@ class LoginPage extends BasePage {
   }
 
   async open() {
-    await super.open("/");
+    await super.open('/');
   }
 
   /**
@@ -40,8 +40,8 @@ class LoginPage extends BasePage {
     Hit the "Login" button.
    */
   async loginWithEmptyCredentials() {
-    await this.setValue(this.usernameInput, "test_user");
-    await this.setValue(this.passwordInput, "test_password");
+    await this.setValue(this.usernameInput, 'test_user');
+    await this.setValue(this.passwordInput, 'test_password');
     await this.clearInputField(this.usernameInput);
     await this.clearInputField(this.passwordInput);
     await this.click(this.loginButton);

@@ -1,5 +1,5 @@
 class BasePage {
-  async open(path = "") {
+  async open(path = '') {
     await browser.maximizeWindow();
     await browser.url(path);
   }
@@ -20,8 +20,8 @@ class BasePage {
 
   async clearInputField(element) {
     await this.click(element);
-    await browser.keys(["Control", "a"]);
-    await browser.keys("Delete");
+    await browser.keys(['Control', 'a']);
+    await browser.keys('Delete');
   }
 
   async getText(element) {
