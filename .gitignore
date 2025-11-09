@@ -1,3 +1,7 @@
-node_modules
-.idea
-artifacts
+node_modules/
+.idea/
+.vscode/
+artifacts/
+allure-report/
+allure-results/
+coverage/
