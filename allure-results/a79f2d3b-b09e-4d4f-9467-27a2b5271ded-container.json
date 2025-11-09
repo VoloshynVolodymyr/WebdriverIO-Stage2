@@ -1,0 +1,1 @@
+{"uuid":"a79f2d3b-b09e-4d4f-9467-27a2b5271ded","name":"\"before each\" hook for EPAM final task","children":["e73291a2-2fed-4f23-b286-e6474d6137c7"],"befores":[{"status":"passed","statusDetails":{},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1762697150214,"name":"\"before each\" hook for EPAM final task","stop":1762697151528}],"afters":[]}

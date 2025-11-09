@@ -1,5 +1,4 @@
-const loginPage = require("../POM/pages/login.page.js");
-const inventoryPage = require("../POM/pages/inventory.page.js");
+const { loginPage, inventoryPage } = require("../POM/pages");
 const { validUsers, invalidUsers } = require("../test-data/login.data.js");
 describe("EPAM final task", () => {
   beforeEach(async () => {
@@ -9,9 +8,7 @@ describe("EPAM final task", () => {
 
   it("UC-1: Test Login form with empty credentials", async () => {
     await loginPage.loginWithEmptyCredentials();
-    await expect(loginPage.errorMessage).toHaveText(
-      "Epic sadface: Username is required"
-    );
+    await loginPage.expectErrorMessage("Epic sadface: Username is required");
   });
 
   it("UC-2: Test Login form with credentials by passing Username", async () => {
@@ -19,9 +16,7 @@ describe("EPAM final task", () => {
       validUsers[0].username,
       validUsers[0].password
     );
-    await expect(loginPage.errorMessage).toHaveText(
-      "Epic sadface: Password is required"
-    );
+    await loginPage.expectErrorMessage("Epic sadface: Password is required");
   });
 
   validUsers.forEach((user) => {
@@ -36,9 +31,7 @@ describe("EPAM final task", () => {
 
   it(`UC-3: Test Login form with ${invalidUsers[0].description} credentials`, async () => {
     await loginPage.login(invalidUsers[0].username, invalidUsers[0].password);
-    await expect(loginPage.errorMessage).toHaveText(
-      invalidUsers[0].expectedError
-    );
+    await loginPage.expectErrorMessage(invalidUsers[0].expectedError);
   });
 
   it(`UC-3: Test Login form with ${invalidUsers[1].description} credentials`, async () => {
@@ -59,6 +52,6 @@ describe("EPAM final task", () => {
     );
 
     const hasVisualFailure = await inventoryPage.isMenuImageVisualFailure();
-    await expect(hasVisualFailure).toBe(true);
+    expect(hasVisualFailure).toBe(true);
   });
 });

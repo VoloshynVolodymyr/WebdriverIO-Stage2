@@ -63,6 +63,10 @@ class LoginPage extends BasePage {
   async getErrorMessage() {
     return await this.getText(this.errorMessage);
   }
+
+  async expectErrorMessage(expected) {
+    await this.verifyElementHasText(this.errorMessage, expected);
+  }
 }
 
 module.exports = new LoginPage();

@@ -1,0 +1,8 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","2013","UC-1: Test Login form with empty credentials","EPAM final task","Sun Nov 09 16:11:49 EET 2025","passed","Sun Nov 09 16:11:51 EET 2025","","","",""
+"","414","UC-3: Test Login form with Locked Out User credentials","EPAM final task","Sun Nov 09 16:11:57 EET 2025","passed","Sun Nov 09 16:11:58 EET 2025","","","",""
+"","321","UC-3: Test Login form with Standard User credentials","EPAM final task","Sun Nov 09 16:11:51 EET 2025","passed","Sun Nov 09 16:11:52 EET 2025","","","",""
+"","1062","UC-3: Test Login form with Problem User credentials","EPAM final task","Sun Nov 09 16:11:58 EET 2025","passed","Sun Nov 09 16:11:59 EET 2025","","","",""
+"","307","UC-3: Test Login form with Visual User credentials","EPAM final task","Sun Nov 09 16:11:59 EET 2025","passed","Sun Nov 09 16:11:59 EET 2025","","","",""
+"","589","UC-2: Test Login form with credentials by passing Username","EPAM final task","Sun Nov 09 16:11:51 EET 2025","passed","Sun Nov 09 16:11:51 EET 2025","","","",""
+"","5317","UC-3: Test Login form with Performance Glitch User credentials","EPAM final task","Sun Nov 09 16:11:52 EET 2025","passed","Sun Nov 09 16:11:57 EET 2025","","","",""
