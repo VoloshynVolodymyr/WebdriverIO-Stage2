@@ -8,7 +8,8 @@
     "wdio": "wdio run src/config/wdio.conf.js",
     "generate-allure": "npx allure generate ./allure-results -o ./allure-report --clean",
     "open-allure": "npx allure open ./allure-report",
-    "wdio-allure": "npm run wdio && npm run generate-allure && npm run open-allure"
+    "wdio-allure": "npm run wdio && npm run generate-allure && npm run open-allure",
+    "coverage": "c8 npm run wdio"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +21,7 @@
     "@wdio/mocha-framework": "^9.20.0",
     "@wdio/spec-reporter": "^9.20.0",
     "allure-commandline": "^2.34.1",
+    "c8": "^10.1.3",
     "webdriverio": "^9.20.0"
   }
 }
