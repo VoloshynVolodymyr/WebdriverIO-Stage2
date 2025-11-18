@@ -1,43 +1,38 @@
-const BasePage = require('./base.page');
+const BasePage = require("./base.page");
+const { visual } = require("./../../test-data/login.data.js");
 
 class InventoryPage extends BasePage {
   get pageTitle() {
-    return $('.app_logo');
+    return $(".app_logo");
   }
   get firstItemTitle() {
     return $('[data-test="inventory-item-name"]');
   }
   get burgerButton() {
-    return $('.bm-burger-button');
+    return $(".bm-burger-button");
   }
   get menuImage() {
-    return this.burgerButton.$('img.bm-icon');
+    return this.burgerButton.$("img.bm-icon");
   }
-  get backpackImage() {
-    return $('[data-test="inventory-item-sauce-labs-backpack-img"]');
+  get backpackImages() {
+    return $$("img.inventory_item_img");
   }
-  get sortDropdown() {
-    return $('select[data-test="product-sort-container"]');
+
+  async areFirstTwoImagesDifferent() {
+    const images = await this.backpackImages;
+    const firstImageSrc = await images[0].getAttribute("src");
+    const secondImageSrc = await images[1].getAttribute("src");
+
+    return firstImageSrc !== secondImageSrc;
   }
 
   async getMenuImageClass() {
-    return await this.menuImage.getAttribute('class');
-  }
-
-  async getBackpackImageSrc() {
-    return await this.backpackImage.getAttribute('src');
+    return await this.menuImage.getAttribute("class");
   }
 
   async isMenuImageVisualFailure() {
     const classList = await this.getMenuImageClass();
-    return classList.includes('visual_failure');
-  }
-
-  /**
-   * Calls a sort that results in a JS allert for 'problem_user'.
-   */
-  async sortItemsByPriceLowToHigh() {
-    await this.sortDropdown.selectByVisibleText('Price (low to high)');
+    return classList.includes(visual.FAILURE_CLASS);
   }
 }
 

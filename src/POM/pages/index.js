@@ -1,5 +1,5 @@
-const loginPage = require('./login.page');
-const inventoryPage = require('./inventory.page');
+const loginPage = require("./login.page");
+const inventoryPage = require("./inventory.page");
 
 module.exports = {
   loginPage,

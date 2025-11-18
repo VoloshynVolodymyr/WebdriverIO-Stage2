@@ -1,10 +1,10 @@
 class BasePage {
-  async open(path = '') {
+  async open(path = "") {
     await browser.maximizeWindow();
     await browser.url(path);
   }
 
-  async waitForElementDisplayed(element, timeout = 5000) {
+  async waitForElementDisplayed(element, timeout) {
     await element.waitForDisplayed({ timeout });
   }
 
@@ -20,8 +20,8 @@ class BasePage {
 
   async clearInputField(element) {
     await this.click(element);
-    await browser.keys(['Control', 'a']);
-    await browser.keys('Delete');
+    await browser.keys(["Control", "a"]);
+    await browser.keys("Delete");
   }
 
   async getText(element) {
@@ -29,7 +29,7 @@ class BasePage {
     return await element.getText();
   }
 
-  async verifyElementHasText(element, expectedText, timeout = 5000) {
+  async verifyElementHasText(element, expectedText, timeout) {
     await this.waitForElementDisplayed(element, timeout);
     await expect(element).toHaveText(expectedText);
   }

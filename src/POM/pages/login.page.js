@@ -1,11 +1,11 @@
-const BasePage = require('./base.page');
+const BasePage = require("./base.page");
 
 class LoginPage extends BasePage {
   get usernameInput() {
-    return $('#user-name');
+    return $("#user-name");
   }
   get passwordInput() {
-    return $('#password');
+    return $("#password");
   }
   get loginButton() {
     return $('input[data-test="login-button"]');
@@ -15,7 +15,7 @@ class LoginPage extends BasePage {
   }
 
   async open() {
-    await super.open('/');
+    await super.open("/");
   }
 
   /**
@@ -23,41 +23,46 @@ class LoginPage extends BasePage {
    * @param {string} username - User name.
    * @param {string} password - Password.
    */
-  async login(username, password) {
+  async login({
+    username = "",
+    password = "",
+    clearUsername = false,
+    clearPassword = false,
+  } = {}) {
     if (username) {
       await this.setValue(this.usernameInput, username);
     }
     if (password) {
       await this.setValue(this.passwordInput, password);
     }
+    if (clearUsername) {
+      await this.clearInputField(this.usernameInput);
+    }
+    if (clearPassword) {
+      await this.clearInputField(this.passwordInput);
+    }
     await this.click(this.loginButton);
   }
 
-  /*
-    Type any credentials in username.
-    Enter password.
-    Clear the inputs.
-    Hit the "Login" button.
-   */
-  async loginWithEmptyCredentials() {
-    await this.setValue(this.usernameInput, 'test_user');
-    await this.setValue(this.passwordInput, 'test_password');
-    await this.clearInputField(this.usernameInput);
-    await this.clearInputField(this.passwordInput);
-    await this.click(this.loginButton);
+  async loginWithCredentials(username, password) {
+    await this.login({ username, password });
   }
 
-  /* 
-    Type any credentials in username.
-    Enter password.
-    Clear the "Password" input.
-    Hit the "Login" button.
-   */
-  async loginWithUsernameOnly(username, password) {
-    await this.setValue(this.usernameInput, username);
-    await this.setValue(this.passwordInput, password);
-    await this.clearInputField(this.passwordInput);
-    await this.click(this.loginButton);
+  async loginWithEmptyCredentials(user) {
+    await this.login({
+      username: user.username,
+      password: user.password,
+      clearUsername: true,
+      clearPassword: true,
+    });
+  }
+
+  async loginWithUsernameOnly(user) {
+    await this.login({
+      username: user.username,
+      password: user.password,
+      clearPassword: true,
+    });
   }
 
   async getErrorMessage() {

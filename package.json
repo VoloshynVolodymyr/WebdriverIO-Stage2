@@ -14,7 +14,8 @@
     "lint:fix": "eslint src/ --fix",
     "prettier": "prettier --check src/",
     "prettier:fix": "prettier --write src/",
-    "format": "npm run prettier:fix && npm run lint:fix"
+    "format": "npm run prettier:fix && npm run lint:fix",
+    "prepush": "npm run format && npm run lint && npm run prettier && npm run wdio"
   },
   "keywords": [],
   "author": "",

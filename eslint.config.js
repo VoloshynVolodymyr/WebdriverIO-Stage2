@@ -20,14 +20,14 @@ module.exports = [
       },
     },
     rules: {
-      indent: ["error", 2],
-      quotes: ["error", "single"],
-      semi: ["error", "always"],
+      indent: "off",
+      quotes: "off",
+      semi: "off",
       "no-unused-vars": "error",
       "no-console": "warn",
       "prefer-const": "error",
       "no-multiple-empty-lines": ["error", { max: 1 }],
-      "comma-dangle": ["error", "always-multiline"],
+      "comma-dangle": "off",
     },
   },
 ];
